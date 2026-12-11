@@ -1,5 +1,6 @@
 package com.product.api.service;
 
+import java.util.ArrayList;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
@@ -40,18 +41,28 @@ public class SvcProductImp implements SvcProduct {
     }
 
 	@Override
-	public ResponseEntity<DtoProductOut> getProduct(Integer id) {
-		try {
-			validateProductId(id);
-			DtoProductOut product = repo.getProductDetail(id);
-			if (product == null) {
-				throw new ApiException(HttpStatus.NOT_FOUND, "El id del producto no existe");
-			}
-			return new ResponseEntity<>(product, HttpStatus.OK);
-		} catch (DataAccessException e) {
-			throw new ApiException(HttpStatus.INTERNAL_SERVER_ERROR, "Error de base de datos");
-		}
-	}
+    public ResponseEntity<DtoProductOut> getProduct(Integer id) {
+	    try {
+		    validateProductId(id);
+		    DtoProductOut product = repo.getProductDetail(id);
+		    if (product == null) {
+			    throw new ApiException(HttpStatus.NOT_FOUND, "El id del producto no existe");
+		    }
+
+		    List<ProductImage> productImages = repoImage.findByProductId(id);
+		    List<String> images = new ArrayList<>();
+		    for (ProductImage img : productImages) {
+			    if (img.getImage() != null && !img.getImage().isEmpty()) {
+			    	images.add(img.getImage());
+			    }
+		    }
+		    product.setImages(images);
+
+		    return new ResponseEntity<>(product, HttpStatus.OK);
+	    } catch (DataAccessException e) {
+		    throw new ApiException(HttpStatus.INTERNAL_SERVER_ERROR, "Error de base de datos");
+	    }
+    }
 
     @Override
     public ResponseEntity<String> createProduct(DtoProductIn in) {

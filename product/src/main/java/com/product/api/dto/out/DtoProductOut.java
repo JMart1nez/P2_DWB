@@ -1,5 +1,6 @@
 package com.product.api.dto.out;
 
+import java.util.List;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 public class DtoProductOut {
@@ -26,7 +27,7 @@ public class DtoProductOut {
 	private String category;
 
 	@JsonProperty("images")
-	private String images;
+	private List<String> images;
 
 	@JsonProperty("status")
 	private Integer status;
@@ -35,7 +36,7 @@ public class DtoProductOut {
 	}
 
 	public DtoProductOut(Integer product_id, String gtin, String product, String description, Float price,
-			Integer stock, String category, String images, Integer status) {
+			Integer stock, String category, Integer status) {
 		this.product_id = product_id;
 		this.gtin = gtin;
 		this.product = product;
@@ -43,7 +44,6 @@ public class DtoProductOut {
 		this.price = price;
 		this.stock = stock;
 		this.category = category;
-		this.images = images;
 		this.status = status;
 	}
 
@@ -103,11 +103,11 @@ public class DtoProductOut {
 		this.category = category;
 	}
 
-	public String getImages() {
+	public List<String> getImages() {
 		return images;
 	}
 
-	public void setImages(String images) {
+	public void setImages(List<String> images) {
 		this.images = images;
 	}
 
